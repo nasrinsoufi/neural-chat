@@ -3,7 +3,7 @@ from src.gemini_client import GeminiClient
 
 def main():
     print("Welcome to Neural Chat!")
-    print("Type 'exit' to quit.\n")
+    print("Commands: 'exit' to quit | 'new' to start a new conversation\n")
 
     gemini = GeminiClient()
 
@@ -13,6 +13,11 @@ def main():
         if user_input.lower() == "exit":
             print("Goodbye!")
             break
+
+        if user_input.lower() == "new":
+            gemini.reset_conversation()
+            print("\nNew conversation started!\n")
+            continue
 
         if not user_input:
             continue

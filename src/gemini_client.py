@@ -1,41 +1,34 @@
-import random
-import time
-
 from google import genai
-from google.genai import errors
+from google.genai import types
 
-from src.config import GEMINI_API_KEY, GEMINI_MODEL
+from src.config import (
+    GEMINI_API_KEY,
+    GEMINI_MODEL,
+    TEMPERATURE,
+    MAX_OUTPUT_TOKENS,
+)
+from src.prompts import SYSTEM_PROMPT
 
 
 class GeminiClient:
     def __init__(self):
         self.client = genai.Client(api_key=GEMINI_API_KEY)
         self.model = GEMINI_MODEL
+        self.chat = self._create_chat()
+
+    def _create_chat(self):
+        return self.client.chats.create(
+            model=self.model,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                temperature=TEMPERATURE,
+                max_output_tokens=MAX_OUTPUT_TOKENS,
+            )
+        )
 
     def generate_response(self, prompt: str) -> str:
-        max_attempts = 3
+        response = self.chat.send_message(prompt)
+        return response.text
 
-        for attempt in range(max_attempts):
-            try:
-                interaction = self.client.interactions.create(
-                    model=self.model,
-                    input=prompt,
-                )
-
-                return interaction.output_text
-
-            except errors.APIError as error:
-                if error.code != 503 or attempt == max_attempts - 1:
-                    raise
-
-                delay = 2 ** (attempt + 1)
-                delay += random.uniform(0, 1)
-
-                print(
-                    f"Model is temporarily unavailable. "
-                    f"Retrying in {delay:.1f} seconds..."
-                )
-
-                time.sleep(delay)
-
-        raise RuntimeError("Failed to generate response.")
+    def reset_conversation(self):
+        self.chat = self._create_chat()

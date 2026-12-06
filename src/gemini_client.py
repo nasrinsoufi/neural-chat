@@ -1,5 +1,6 @@
 from google import genai
 from google.genai import types
+from src.schemas import MessageAnalysis
 
 from src.config import (
     GEMINI_API_KEY,
@@ -29,6 +30,24 @@ class GeminiClient:
     def generate_response(self, prompt: str) -> str:
         response = self.chat.send_message(prompt)
         return response.text
+
+    
+    def analyze_message(self, message: str) -> MessageAnalysis:
+        response = self.client.models.generate_content(
+            model=self.model,
+            contents=message,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=MessageAnalysis,
+                temperature=0.2,
+            ),
+        )
+
+        if response.parsed is None:
+            raise ValueError("The model did not return a valid structured response")
+
+        return response.parsed
+
 
     def reset_conversation(self):
         self.chat = self._create_chat()

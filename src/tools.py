@@ -8,3 +8,7 @@ def multiply_numbers(a: float, b: float) -> float:
         b: The second number.
     """
     return a * b
+
+def get_text_length(text: str) -> int:
+    """Calculate the number of characters in a text."""
+    return len(text)

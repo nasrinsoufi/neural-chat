@@ -1,7 +1,7 @@
 from google import genai
 from google.genai import types
 from src.schemas import MessageAnalysis
-from src.tools import multiply_numbers
+from src.tools import multiply_numbers, get_text_length
 
 from src.config import (
     GEMINI_API_KEY,
@@ -25,7 +25,7 @@ class GeminiClient:
                 system_instruction=SYSTEM_PROMPT,
                 temperature=TEMPERATURE,
                 max_output_tokens=MAX_OUTPUT_TOKENS,
-                tools=[multiply_numbers],
+                tools=[multiply_numbers,get_text_length],
             )
         )
 

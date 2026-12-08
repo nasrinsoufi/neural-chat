@@ -24,7 +24,22 @@ def main():
 
         try:
             response = gemini.generate_response(user_input)
-            print(f"\nAssistant: {response}\n")
+            print(f"\nAssistant: {response.text}\n")
+
+            usage = response.usage_metadata
+
+            if usage:
+                input_tokens = usage.prompt_token_count or 0
+                output_tokens = usage.candidates_token_count or 0
+                total_tokens = usage.total_token_count or 0
+                thinking_tokens = getattr(usage, "thoughts_token_count", 0) or 0
+
+                print("Token Usage:")
+                print(f"Input Tokens: {input_tokens}")
+                print(f"Output Tokens: {output_tokens}")
+                print(f"Thinking Tokens: {thinking_tokens}")
+                print(f"Total Tokens: {total_tokens}")
+                print("-" * 35)
 
         except Exception as error:
             print(f"\nError: {error}\n")

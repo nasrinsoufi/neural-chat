@@ -29,9 +29,11 @@ class GeminiClient:
             )
         )
 
-    def generate_response(self, prompt: str) -> str:
+    
+    def generate_response(self, prompt: str):
         response = self.chat.send_message(prompt)
-        return response.text
+        return response
+
 
     
     def analyze_message(self, message: str) -> MessageAnalysis:

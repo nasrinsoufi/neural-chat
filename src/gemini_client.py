@@ -8,6 +8,7 @@ from src.config import (
     GEMINI_MODEL,
     TEMPERATURE,
     MAX_OUTPUT_TOKENS,
+    MAX_HISTORY_MESSAGES,
 )
 from src.prompts import SYSTEM_PROMPT
 
@@ -18,20 +19,32 @@ class GeminiClient:
         self.model = GEMINI_MODEL
         self.chat = self._create_chat()
 
-    def _create_chat(self):
+    def _create_chat(self, history=None):
         return self.client.chats.create(
             model=self.model,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_PROMPT,
                 temperature=TEMPERATURE,
                 max_output_tokens=MAX_OUTPUT_TOKENS,
-                tools=[multiply_numbers,get_text_length],
-            )
+                tools=[multiply_numbers, get_text_length],
+            ),
+            history=history,
         )
 
     
+    
     def generate_response(self, prompt: str):
         response = self.chat.send_message(prompt)
+
+        history = self.chat.get_history(curated=True)
+        print(f"History before trimming: {len(history)}")
+
+        if len(history) > MAX_HISTORY_MESSAGES:
+            recent_history = history[-MAX_HISTORY_MESSAGES:]
+
+            self.chat = self._create_chat(history=recent_history)
+            print(f"History after trimming: {len(self.chat.get_history(curated=True))}")
+
         return response
 
 

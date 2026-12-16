@@ -1,4 +1,7 @@
 from src.gemini_client import GeminiClient
+from src.error_handler import get_friendly_error
+from google.genai import errors
+import httpx2
 
 
 def main():
@@ -41,8 +44,8 @@ def main():
                 print(f"Total Tokens: {total_tokens}")
                 print("-" * 35)
 
-        except Exception as error:
-            print(f"\nError: {error}\n")
+        except (errors.APIError, httpx2.HTTPError) as error:
+            print(f"\nError: {get_friendly_error(error)}")
 
 
 if __name__ == "__main__":

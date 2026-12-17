@@ -34,3 +34,4 @@ dist/
 Thumbs.db
 
 logs/
+evaluation/evaluation_report.json

@@ -100,6 +100,24 @@ class GeminiClient:
             logger.exception("Failed to generate response")
             raise
 
+
+    def generate_standalone_response(self, prompt: str) -> str:
+        """Generate a response without affecting the current conversation."""
+
+        logger.info("Sending standalone evaluation request to Gemini")
+
+        try:
+            chat = self._create_chat()
+            response = chat.send_message(prompt)
+
+            logger.info("Standalone response received successfully")
+
+            return response.text or ""
+
+        except Exception:
+            logger.exception("Standalone response generation failed")
+            raise
+
     
     def analyze_message(self, message: str) -> MessageAnalysis:
         logger.info("Starting message analysis")

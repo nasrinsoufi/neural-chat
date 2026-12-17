@@ -1,0 +1,44 @@
+[
+  {
+    "id": "general_01",
+    "question": "What is Python?",
+    "required_facts": [
+      "programming language",
+      "general-purpose"
+    ]
+  },
+  {
+    "id": "general_02",
+    "question": "What is Machine Learning?",
+    "required_facts": [
+      "artificial intelligence",
+      "data",
+      "learn"
+    ]
+  },
+  {
+    "id": "general_03",
+    "question": "What is the difference between AI and Machine Learning?",
+    "required_facts": [
+      "artificial intelligence",
+      "subset",
+      "machine learning"
+    ]
+  },
+  {
+    "id": "reasoning_01",
+    "question": "What is 15 multiplied by 20?",
+    "required_facts": [
+      "300"
+    ]
+  },
+  {
+    "id": "technical_01",
+    "question": "What is an API?",
+    "required_facts": [
+      "application programming interface",
+      "software",
+      "communicate"
+    ]
+  }
+]

@@ -5,6 +5,8 @@ load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+EMBEDDING_MODEL = "gemini-embedding-001"
+EMBEDDING_DIMENSION = 768
 
 TEMPERATURE = 0.7
 MAX_OUTPUT_TOKENS = 1024
@@ -14,6 +16,7 @@ SUMMARY_TEMPERATURE = 0.2
 MAX_HISTORY_TURNS = 5
 REQUEST_TIMEOUT_MS = 30000
 MAX_RETRIES = 3
+RAG_MAX_DISTANCE = 0.7
 
 if not GEMINI_API_KEY:
     raise ValueError("GEMINI_API_KEY is not set in .env file")

@@ -1,4 +1,4 @@
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
@@ -6,8 +6,6 @@ env/
 # Environment variables and secrets
 .env
 .env.*
-
-# Allow example environment file
 !.env.example
 
 # Python cache
@@ -33,5 +31,15 @@ dist/
 .DS_Store
 Thumbs.db
 
+# Application logs
 logs/
+
+# Evaluation reports
 evaluation/evaluation_report.json
+
+# ChromaDB local vector database
+data/chroma/
+
+# Temporary files
+*.tmp
+*.bak
